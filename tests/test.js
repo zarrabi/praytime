@@ -72,3 +72,11 @@ test('Test tuning method', () => {
     expect(times.maghrib).toBe('18:07');
 });
 
+test('Test timezone and utcOffset interaction', () => {
+    const pt = new PrayTime('ISNA')
+        .location([latitude, longitude])
+        .timezone(timezone);
+    expect(pt.utcOffset('auto').getTimes(date).fajr).toBe('05:52');
+    expect(pt.utcOffset(-300).timezone(timezone).getTimes(date).fajr).toBe('05:52');
+    expect(pt.getTimes(date, [latitude, longitude]).fajr).toBe('05:52');
+});
