@@ -87,7 +87,7 @@ class PrayTime {
 
     // set timezone
     timezone(timezone) {
-        return this.set({ timezone });
+        return this.set({ timezone, utcOffset: 'auto' });
     }
 
     // set tuning minutes
@@ -115,7 +115,8 @@ class PrayTime {
     utcOffset(utcOffset = 'auto') {
         if (typeof utcOffset === 'number' && Math.abs(utcOffset) < 16)
             utcOffset *= 60;
-        this.set({ timezone: 'UTC' });
+        if (utcOffset !== 'auto')
+            this.set({ timezone: 'UTC' });
         return this.set({ utcOffset });
     }
 
